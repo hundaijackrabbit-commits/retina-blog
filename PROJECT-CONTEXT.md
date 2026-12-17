@@ -60,6 +60,12 @@ Maintain accessibility, semantic HTML, responsive images, reduced-motion support
 - Latest preview commit: `cf37abc3ba35e52564d3dbd13d1a60d077f91058`; Vercel deployment READY: https://retina-blog-kma7pgptu-shah2.vercel.app
 - The preview has compiled successfully, but a manual visual review on desktop and mobile is still required. Do not merge to main until that review is complete.
 
+## Additional scientific figures — December 17, 2026
+- Added three more optional inline figure records in `lib/content.js`: `oct-vs-octa` (Ktkvtsh, CC BY-SA 4.0), `multimodal-retinal-imaging` (Rene Cheung et al., CC BY 4.0; DOI 10.1080/08820538.2022.2039222), and `retinal-vascular-disease` (Maria Sieglinda von Nudeldorf, CC BY-SA 4.0).
+- Captions are intentionally descriptive and bounded to what the licensed asset/source identifies; no clinical diagnostic claims are made from the image alone.
+- No figure was added to the ultra-widefield article because the available approved image is a clinical scanner/workflow photograph, not an ultra-widefield retinal image. Do not present it as one.
+- Code commit: `f1643d05df6ee719630bda9dacf59de3d34cf74d`. Vercel preview build was still in progress at last check; confirm READY before reviewing: https://retina-blog-jhnn7kgdj-shah2.vercel.app
+
 ## Strategic roadmap (proposed)
 1. Strengthen existing articles: consistent evidence structure, source links, explicit limitations, updated review dates, authorship/reviewer transparency, and corrections history.
 2. Integrate carefully selected, correctly attributed scientific figures into relevant articles using the existing ScientificFigure component and license records.
