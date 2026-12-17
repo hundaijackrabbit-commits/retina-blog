@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { articles, getArticle } from '../../../lib/content';
 
 export function generateStaticParams() {
@@ -34,9 +35,28 @@ export default async function ArticlePage({ params }) {
   return (
     <main className="article-page">
       <div className="article-hero">
+        <nav className="article-breadcrumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/topic/${a.category.toLowerCase()}`}>{a.category}</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{a.title}</span>
+        </nav>
         <div className="eyebrow">{a.tag} · {a.category}</div>
         <h1>{a.title}</h1>
         <p className="dek">{a.dek}</p>
+        {a.image && (
+          <figure className="article-feature-image">
+            <Image
+              src={a.image}
+              alt={a.imageAlt || `Editorial image for ${a.title}`}
+              width={1600}
+              height={1000}
+              priority
+              sizes="(max-width: 900px) 100vw, 1200px"
+            />
+          </figure>
+        )}
         <div className="article-meta">
           <span>By Retina.blog Editorial</span>
           <span>{a.date}</span>
