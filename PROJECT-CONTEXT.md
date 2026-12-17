@@ -1,0 +1,77 @@
+# Retina.blog — Project Continuity Notes
+
+Last reviewed: 2026-12-17
+Repository: https://github.com/hundaijackrabbit-commits/retina-blog
+Production domain: https://retina.blog
+Vercel project: retina-blog
+
+## Product direction
+Build Retina.blog as a combined premium scientific publication, retinal knowledge platform, and retinal technology intelligence hub.
+
+Positioning (preserve):
+- Brand: RETINA.BLOG
+- Hero: "See What's Next."
+- Descriptor: "The technologies, research and ideas shaping the future of retinal care."
+- Editorial principle: "Evidence first. Interpretation second. Hype last."
+
+Audience: retina specialists, ophthalmologists, optometrists, researchers, students, healthcare/technology professionals, and scientifically curious readers.
+
+It is an editorial publication, not a clinic website, generic medical blog, SaaS landing page, or AI content farm.
+
+## Current architecture
+- Next.js App Router (JavaScript), Next 16.2.1, React 19.2.0
+- Vercel hosting and analytics
+- Content stored in local JS data modules; no CMS/database currently
+- Main routes: /, /about, /editorial-standards, /article/[slug], /topic/[slug], /robots.txt, /sitemap.xml
+- Content/data: lib/content.js, lib/imagingArticles.js, lib/industryArticles.js
+- Research notes: /research/
+- Images: /public/images/
+- Shared components: ArticleCard, EditorialImage, ScientificFigure, SiteHeader, SiteFooter
+
+## Existing content and sections
+Homepage includes hero, lead story, The Frontier, Innovation Spotlight, Research/Decoded, Imaging Desk, topic exploration, Industry Watch, Retina as a Window, and Retina Brief.
+Topic hubs: Imaging, AI, Innovation, Research, Clinical, Industry.
+Article pages already support takeaway, key points, sections, limitations, evidence status, references (including DOI/PMID metadata), related reading, and reading time.
+The Retina Brief form is currently a placeholder/demo and is not connected to an email provider.
+ScientificFigure component exists but was not integrated into article bodies at the time of review.
+
+## Findings from the December 17, 2026 review
+- The live homepage has a strong visual identity and a meaningful editorial information architecture; preserve it.
+- The Imaging hub is comparatively mature, with OCT, OCTA, angiography, artifacts, ultra-widefield imaging and adaptive optics coverage.
+- Some older V1 articles are still short and explicitly state that primary literature/references are being progressively upgraded. Prioritize article quality and source traceability over mass article generation.
+- The repository contains extensive research notes and an asset license register. Preserve attribution and source records.
+- Some assets are licensed scientific images; do not assume every image has the same license.
+- Explicitly prohibited image: Optical_coherence_tomography_conducted_using_the_Ultreon_1.0_Software.png (coronary/intravascular OCT, not retinal OCT).
+- Review and verify DOI/PMID records before relying on them; never fabricate references, evidence levels, trial details or regulatory status.
+- Vercel project metadata reported latest production deployment READY but project field live=false; custom domain was responding. Recheck Vercel configuration/production status separately rather than assuming it is an outage.
+
+## Development guardrails
+Follow AGENTS.md. Preserve brand, homepage information architecture, routes, evidence/editorial standards, responsive behavior, and existing functionality.
+Prefer small, incremental changes and inspect the repository/assets before edits.
+Do not add a CMS, database, authentication, payments, advertising, or newsletter backend without explicit planning/approval.
+Do not generate filler articles or replace the design with a template.
+Maintain accessibility, semantic HTML, responsive images, reduced-motion support, visible focus, and no horizontal overflow.
+
+## Strategic roadmap (proposed)
+1. Strengthen existing articles: consistent evidence structure, source links, explicit limitations, updated review dates, authorship/reviewer transparency, and corrections history.
+2. Integrate carefully selected, correctly attributed scientific figures into relevant articles using the existing ScientificFigure component and license records.
+3. Improve article navigation, visual storytelling and internal links.
+4. Build an editorially curated Research Library and Research Radar using verified papers, trials and regulatory sources.
+5. Develop interactive Imaging Academy material (OCT/OCTA anatomy, scan interpretation concepts, quizzes) with clear educational scope.
+6. Develop a Retinal AI Observatory tracking intended use, regulatory status, validation evidence, limitations and deployment context.
+7. Connect and archive Retina Brief only after choosing and approving an email provider/workflow.
+8. Later consider author/reviewer profiles and community features.
+
+## Work started December 17, 2026
+Branch: patch-2-article-visuals
+Changes made:
+- app/article/[slug]/page.js: added article breadcrumbs (Home > topic > article) and displayed existing article image/alt text as an article lead image using Next Image.
+- app/globals.css: added responsive styling for breadcrumbs and lead images.
+- No production/main branch changes; changes are isolated to the patch branch.
+- Vercel preview deployments were observed in BUILDING state at last check. Do not claim build success until a deployment reaches READY and the preview is inspected.
+
+Next actions:
+1. Check latest Vercel deployment for branch patch-2-article-visuals.
+2. Inspect preview on desktop and mobile; verify all article image crops/ratios and category breadcrumb routes.
+3. Fix any build or visual issues before opening/merging a PR.
+4. Next content-focused patch: integrate existing ScientificFigure component in article bodies with accurate captions, attribution and license links from docs/ASSET-LICENSES.md.
