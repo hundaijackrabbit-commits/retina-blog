@@ -64,7 +64,7 @@ export default function SiteHeader() {
       
       <div className="subnav">
         <span>Evidence-first coverage of retinal innovation.</span>
-        <Link href="/editorial-standards">Editorial standards →</Link>
+        <div className="subnav-links"><Link href="/research-library">Research Library →</Link><Link href="/editorial-standards">Editorial standards →</Link></div>
       </div>
     </>
   );
