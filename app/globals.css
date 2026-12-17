@@ -1822,3 +1822,51 @@ footer small {
     padding-bottom: 48px;
   }
 }
+
+
+/* Patch 2 — article imagery and navigation */
+.article-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.article-breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.article-breadcrumb a:hover {
+  color: var(--accent);
+}
+.article-breadcrumb [aria-current="page"] {
+  color: var(--ink);
+  max-width: min(52vw, 520px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.article-feature-image {
+  margin: 34px 0 30px;
+  width: 100%;
+  overflow: hidden;
+  background: #171a1c;
+  border: 1px solid var(--line);
+}
+.article-feature-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+}
+@media (max-width: 560px) {
+  .article-breadcrumb { margin-bottom: 20px; gap: 7px; }
+  .article-breadcrumb [aria-current="page"] { max-width: 42vw; }
+  .article-feature-image { margin: 24px 0; }
+}
