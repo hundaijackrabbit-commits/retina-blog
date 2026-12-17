@@ -66,6 +66,15 @@ Maintain accessibility, semantic HTML, responsive images, reduced-motion support
 - No figure was added to the ultra-widefield article because the available approved image is a clinical scanner/workflow photograph, not an ultra-widefield retinal image. Do not present it as one.
 - Code commit: `f1643d05df6ee719630bda9dacf59de3d34cf74d`. Vercel preview build was still in progress at last check; confirm READY before reviewing: https://retina-blog-jhnn7kgdj-shah2.vercel.app
 
+## Research Library V1 — December 17, 2026
+- Created branch `research-library-v1` from `patch-2-article-visuals`; production/main remains unchanged.
+- Added `/research-library`, backed by `lib/researchLibrary.js`, which builds a deduplicated source index from article reference metadata already present in the content modules. It preserves original titles, publishers, years, DOI, PMID, URLs and editorial source-type labels; entries link back to every article citing the source.
+- Added client-side search across titles, publisher, identifiers, study/source type and related article metadata; filters for source class, article topic and year; result counts and clear-filters behavior.
+- Source classes distinguish research literature, trial registries, regulatory/guidance records, standards/technical records, manufacturer material and other sources. The library explicitly explains that being cited does not constitute independent endorsement or verification.
+- Added Research Library links in the global subnav, homepage Research / Decoded section and Research topic hub.
+- Vercel preview commit: `85b3c5286dbb27ac255adde8177113d742154385`; deployment was BUILDING at last check: https://retina-blog-nelpb69ed-shah2.vercel.app
+- Next: verify deployment reaches READY, inspect /research-library on desktop/mobile, check filters and counts, then audit questionable or incomplete source metadata (especially year/type/DOI/PMID and primary-source URLs) before expanding the corpus. Do not merge to production until reviewed.
+
 ## Strategic roadmap (proposed)
 1. Strengthen existing articles: consistent evidence structure, source links, explicit limitations, updated review dates, authorship/reviewer transparency, and corrections history.
 2. Integrate carefully selected, correctly attributed scientific figures into relevant articles using the existing ScientificFigure component and license records.
