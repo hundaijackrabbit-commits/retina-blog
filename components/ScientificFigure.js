@@ -5,6 +5,7 @@ export default function ScientificFigure({
   alt,
   width,
   height,
+  aspectRatio = '3 / 2',
   caption,
   source,
   attribution,
@@ -15,7 +16,7 @@ export default function ScientificFigure({
 }) {
   return (
     <figure className="scientific-figure">
-      <div className="scientific-figure-image">
+      <div className="scientific-figure-image" style={{ aspectRatio }}>
         <Image
           src={src}
           alt={alt}
@@ -23,7 +24,7 @@ export default function ScientificFigure({
           height={height}
           priority={priority}
           sizes={sizes}
-          style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+          style={{ objectFit: 'contain', width: '100%', height: '100%' }}
         />
       </div>
       {(caption || source || attribution || license) && (
