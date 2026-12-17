@@ -17,6 +17,8 @@ export default function ResearchLibrary({ entries }) {
   const [sourceGroup, setSourceGroup] = useState('All source types');
   const [topic, setTopic] = useState('All topics');
   const [year, setYear] = useState('All years');
+  const [studyType, setStudyType] = useState('All study types');
+  const [sortOrder, setSortOrder] = useState('Newest first');
 
   const topics = useMemo(
     () => [...new Set(entries.flatMap(entry => entry.articles.map(article => article.category)).filter(Boolean))].sort(),
@@ -24,6 +26,10 @@ export default function ResearchLibrary({ entries }) {
   );
   const years = useMemo(
     () => [...new Set(entries.map(entry => entry.year).filter(Boolean))].sort((a, b) => Number(b) - Number(a)),
+    [entries]
+  );
+  const studyTypes = useMemo(
+    () => [...new Set(entries.map(entry => entry.studyType).filter(Boolean))].sort(),
     [entries]
   );
 
@@ -38,9 +44,19 @@ export default function ResearchLibrary({ entries }) {
       return (!term || searchable.includes(term))
         && (sourceGroup === 'All source types' || entry.sourceGroup === sourceGroup)
         && (topic === 'All topics' || entry.articles.some(article => article.category === topic))
-        && (year === 'All years' || entry.year === year);
+        && (year === 'All years' || entry.year === year)
+        && (studyType === 'All study types' || entry.studyType === studyType);
     });
-  }, [entries, query, sourceGroup, topic, year]);
+  }, [entries, query, sourceGroup, topic, year, studyType]);
+
+  const sortedEntries = useMemo(() => {
+    const result = [...filtered];
+    if (sortOrder === 'Most cited') result.sort((a, b) => b.articles.length - a.articles.length || a.title.localeCompare(b.title));
+    else if (sortOrder === 'A–Z') result.sort((a, b) => a.title.localeCompare(b.title));
+    else if (sortOrder === 'Oldest first') result.sort((a, b) => Number(a.year || 9999) - Number(b.year || 9999) || a.title.localeCompare(b.title));
+    else result.sort((a, b) => Number(b.year || 0) - Number(a.year || 0) || a.title.localeCompare(b.title));
+    return result;
+  }, [filtered, sortOrder]);
 
   const literatureCount = entries.filter(entry => entry.sourceGroup === 'Research literature').length;
   const trialCount = entries.filter(entry => entry.sourceGroup === 'Clinical trial registry').length;
@@ -95,18 +111,34 @@ export default function ResearchLibrary({ entries }) {
               {years.map(item => <option key={item}>{item}</option>)}
             </select>
           </label>
+          <label>
+            <span>Study / record type</span>
+            <select value={studyType} onChange={event => setStudyType(event.target.value)}>
+              <option>All study types</option>
+              {studyTypes.map(item => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Sort records</span>
+            <select value={sortOrder} onChange={event => setSortOrder(event.target.value)}>
+              <option>Newest first</option>
+              <option>Oldest first</option>
+              <option>Most cited</option>
+              <option>A–Z</option>
+            </select>
+          </label>
         </div>
 
         <div className="research-library-results" aria-live="polite">
           <span>{filtered.length} {filtered.length === 1 ? 'record' : 'records'} found</span>
-          {(query || sourceGroup !== 'All source types' || topic !== 'All topics' || year !== 'All years') && (
-            <button type="button" onClick={() => { setQuery(''); setSourceGroup('All source types'); setTopic('All topics'); setYear('All years'); }}>Clear filters</button>
+          {(query || sourceGroup !== 'All source types' || topic !== 'All topics' || year !== 'All years' || studyType !== 'All study types') && (
+            <button type="button" onClick={() => { setQuery(''); setSourceGroup('All source types'); setTopic('All topics'); setYear('All years'); setStudyType('All study types'); setSortOrder('Newest first'); }}>Clear filters</button>
           )}
         </div>
 
         {filtered.length ? (
           <ol className="research-record-list">
-            {filtered.map(entry => (
+            {sortedEntries.map(entry => (
               <li className="research-record" key={entry.id}>
                 <div className="research-record-topline">
                   <span>{entry.sourceGroup}</span>
@@ -120,7 +152,7 @@ export default function ResearchLibrary({ entries }) {
                   <a href={entry.url} target="_blank" rel="noreferrer">Open source record ↗</a>
                 </div>
                 <div className="research-record-articles">
-                  <span>Cited in</span>
+                  <span>Cited in {entry.articles.length} {entry.articles.length === 1 ? 'article' : 'articles'}</span>
                   {entry.articles.map(article => <Link key={article.slug} href={`/article/${article.slug}`}>{article.title}</Link>)}
                 </div>
               </li>
