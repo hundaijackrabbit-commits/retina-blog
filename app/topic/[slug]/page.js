@@ -96,6 +96,16 @@ export default async function TopicPage({ params }) {
         <h1>{topic.name}</h1>
         <p>{topic.dek}</p>
       </section>
+      {slug === 'research' && (
+        <section className="research-hub-library-link">
+          <div>
+            <div className="eyebrow">THE RETINA.BLOG SOURCE INDEX</div>
+            <h2>Go beyond the article.</h2>
+            <p>Search the papers, trial records, regulatory sources and standards cited throughout our coverage.</p>
+          </div>
+          <a className="primary" href="/research-library">Explore the Research Library →</a>
+        </section>
+      )}
       <section className="topic-content">
         <div className="section-heading">
           <div>
