@@ -114,6 +114,7 @@ export default function Home() {
             <ArticleCard key={a.slug} article={a} />
           ))}
         </div>
+        <div className="section-action"><Link href="/research-library">Explore the Research Library →</Link></div>
       </section>
 
       {/* Imaging Desk */}
