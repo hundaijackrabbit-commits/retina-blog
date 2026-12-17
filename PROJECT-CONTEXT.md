@@ -52,6 +52,14 @@ Do not add a CMS, database, authentication, payments, advertising, or newsletter
 Do not generate filler articles or replace the design with a template.
 Maintain accessibility, semantic HTML, responsive images, reduced-motion support, visible focus, and no horizontal overflow.
 
+## Scientific figure integration — December 17, 2026
+- Added an inline figure to the `oct-explained` article after its opening section, using the approved `/images/oct/oct-normal-macula-cross-section.webp` asset.
+- Figure metadata includes descriptive alt text, an explanatory caption, creator attribution (Wies6014), Wikimedia Commons source identification, and a CC BY-SA 4.0 license link.
+- Integrated the existing `components/ScientificFigure.js` into `app/article/[slug]/page.js` through optional article-level `figure` metadata (`afterSection` index).
+- Updated the shared component to use a fixed aspect ratio and `object-fit: contain` so scientific scans are not cropped.
+- Latest preview commit: `cf37abc3ba35e52564d3dbd13d1a60d077f91058`; Vercel deployment READY: https://retina-blog-kma7pgptu-shah2.vercel.app
+- The preview has compiled successfully, but a manual visual review on desktop and mobile is still required. Do not merge to main until that review is complete.
+
 ## Strategic roadmap (proposed)
 1. Strengthen existing articles: consistent evidence structure, source links, explicit limitations, updated review dates, authorship/reviewer transparency, and corrections history.
 2. Integrate carefully selected, correctly attributed scientific figures into relevant articles using the existing ScientificFigure component and license records.
@@ -71,7 +79,7 @@ Changes made:
 - Vercel preview deployments were observed in BUILDING state at last check. Do not claim build success until a deployment reaches READY and the preview is inspected.
 
 Next actions:
-1. Check latest Vercel deployment for branch patch-2-article-visuals.
-2. Inspect preview on desktop and mobile; verify all article image crops/ratios and category breadcrumb routes.
-3. Fix any build or visual issues before opening/merging a PR.
-4. Next content-focused patch: integrate existing ScientificFigure component in article bodies with accurate captions, attribution and license links from docs/ASSET-LICENSES.md.
+1. Manually inspect the latest preview on desktop and mobile, especially /article/oct-explained; verify the inline scan, caption, attribution, license link, breadcrumb and lead image.
+2. Check other article lead-image ratios and category breadcrumb routes.
+3. If the pilot figure looks right, add further figures only to articles whose subject and asset license match exactly; update docs/ASSET-LICENSES.md if any provenance clarification is needed.
+4. Fix any visual issues before opening/merging a PR. Production/main remains unchanged.
