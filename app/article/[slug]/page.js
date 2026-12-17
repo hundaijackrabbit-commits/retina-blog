@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import ScientificFigure from '../../../components/ScientificFigure';
 import { articles, getArticle } from '../../../lib/content';
 
 export function generateStaticParams() {
@@ -101,6 +102,20 @@ export default async function ArticlePage({ params }) {
               <div className="section-index">{String(i + 1).padStart(2, '0')}</div>
               <h2>{h}</h2>
               <p>{p}</p>
+              {a.figure?.afterSection === i && (
+                <ScientificFigure
+                  src={a.figure.src}
+                  alt={a.figure.alt}
+                  width={a.figure.width}
+                  height={a.figure.height}
+                  caption={a.figure.caption}
+                  attribution={a.figure.attribution}
+                  source={a.figure.source}
+                  license={a.figure.license}
+                  licenseUrl={a.figure.licenseUrl}
+                  sizes="(max-width: 900px) 100vw, 760px"
+                />
+              )}
             </section>
           ))}
 
