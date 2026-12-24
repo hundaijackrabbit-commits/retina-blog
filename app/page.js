@@ -24,8 +24,8 @@ export default function Home() {
             <Link className="primary" href={`/article/${lead.slug}`}>
               Explore the lead story →
             </Link>
-            <Link className="secondary" href="/#latest">
-              Browse latest
+            <Link className="secondary" href="/article/oct-vs-octa#octa-signal">
+              Try the OCTA exercise
             </Link>
           </div>
         </div>
@@ -56,9 +56,9 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <div className="section-kicker"><span>02</span> THE FRONTIER</div>
-            <h2>What's moving now.</h2>
+            <h2>What’s changing in retinal care?</h2>
           </div>
-          <p>Signals worth following across AI, imaging and translational research.</p>
+          <p>Follow new findings in imaging and AI from the lab to the clinic.</p>
         </div>
         <div className="frontier-grid">
           {frontierArticles.map((a, i) => (
@@ -105,9 +105,9 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <div className="section-kicker"><span>04</span> RESEARCH / DECODED</div>
-            <h2>Evidence, explained.</h2>
+            <h2>Preparing for journal club?</h2>
           </div>
-          <p>Clear reporting built around evidence, limitations and what comes next.</p>
+          <p>Start with the study question. Check who was included, what the investigators measured and how far the results apply.</p>
         </div>
         <div className="cards-grid">
           {researchArticles.map(a => (
@@ -122,14 +122,14 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <div className="section-kicker"><span>05</span> IMAGING DESK</div>
-              <h2>How the retina becomes data.</h2>
+              <h2>What do you see on the scan?</h2>
             </div>
-            <p>Deep guides to OCT, OCTA, angiography, artifacts and the technologies changing what can be measured.</p>
+            <p>Practise describing retinal layers on OCT, tracing flow signals on OCTA and spotting artifacts before you present a case.</p>
           </div>
           <div className="cards-grid">
             {imagingDesk.map(a => <ArticleCard key={a.slug} article={a} />)}
           </div>
-          <div className="section-action"><Link href="/topic/imaging">Explore Imaging →</Link></div>
+          <div className="section-action"><Link href="/topic/imaging">Browse imaging guides →</Link></div>
         </section>
       )}
 
@@ -193,8 +193,7 @@ export default function Home() {
           Five minutes. Once a week.
         </h2>
         <p>
-          A concise evidence-conscious briefing on what changed in retinal science 
-          and why it matters.
+          Bring one finding to rounds. Each brief covers what the study found, where the evidence stops and what to ask next.
         </p>
         <form>
           <input 
