@@ -1,3 +1,4 @@
+import GuideLinks from '../../../components/GuideLinks';
 import SignalCheck from '../../../components/SignalCheck';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -84,6 +85,7 @@ export default async function ArticlePage({ params }) {
               <div className="section-index">{String(i + 1).padStart(2, '0')}</div>
               <h2>{h}</h2>
               <p>{p}</p>
+              <GuideLinks article={a} heading={h} />
             </section>
           ))}
 
