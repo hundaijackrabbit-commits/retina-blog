@@ -1,3 +1,4 @@
+import ImagingPathway from '../../../components/ImagingPathway';
 import GuideLinks from '../../../components/GuideLinks';
 import SignalCheck from '../../../components/SignalCheck';
 import { notFound } from 'next/navigation';
@@ -95,6 +96,8 @@ export default async function ArticlePage({ params }) {
               <p>{a.limitations}</p>
             </div>
           )}
+
+          <ImagingPathway key={slug} slug={slug} availableSlugs={articles.map(item => item.slug)} />
 
           {a.references?.length > 0 ? (
             <section id="references" className="references-section">
