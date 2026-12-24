@@ -1,3 +1,4 @@
+import SignalCheck from '../../../components/SignalCheck';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { articles, getArticle } from '../../../lib/content';
@@ -75,6 +76,8 @@ export default async function ArticlePage({ params }) {
               </ul>
             </div>
           )}
+
+          {slug === 'oct-vs-octa' && <SignalCheck />}
 
           {a.sections.map(([h, p], i) => (
             <section id={`s${i}`} key={h}>
