@@ -1,3 +1,4 @@
+import LearningDiagrams from '../../../components/LearningDiagrams';
 import ImagingPathway from '../../../components/ImagingPathway';
 import GuideLinks from '../../../components/GuideLinks';
 import SignalCheck from '../../../components/SignalCheck';
@@ -79,6 +80,9 @@ export default async function ArticlePage({ params }) {
             </div>
           )}
 
+          {['oct-explained','oct-vs-octa','retinal-imaging-artifacts','multimodal-retinal-imaging'].includes(slug) && <p><Link href="/learn">Learning Centre →</Link> · <a href="#imaging-learning">Jump to knowledge check ↓</a></p>}
+          {slug === 'oct-explained' && <LearningDiagrams />}
+          {slug === 'oct-vs-octa' && <LearningDiagrams kind="compare" />}
           {slug === 'oct-vs-octa' && <SignalCheck />}
 
           {a.sections.map(([h, p], i) => (
@@ -97,7 +101,7 @@ export default async function ArticlePage({ params }) {
             </div>
           )}
 
-          <ImagingPathway key={slug} slug={slug} availableSlugs={articles.map(item => item.slug)} />
+          <div id="imaging-learning"><ImagingPathway key={slug} slug={slug} availableSlugs={articles.map(item => item.slug)} /></div>
 
           {a.references?.length > 0 ? (
             <section id="references" className="references-section">
