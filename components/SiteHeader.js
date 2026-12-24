@@ -13,6 +13,7 @@ export default function SiteHeader() {
           RETINA<span>.</span>BLOG
         </Link>
         <nav aria-label="Main navigation">
+          <Link href="/learn">Learn</Link>
           {topics.map(t => (
             <Link key={t.slug} href={`/topic/${t.slug}`}>
               {t.name}
@@ -37,6 +38,7 @@ export default function SiteHeader() {
       {mobileMenuOpen && (
         <div className="mobile-menu">
           <nav aria-label="Mobile navigation">
+            <Link href="/learn" onClick={() => setMobileMenuOpen(false)}>Learning Centre</Link>
             <Link href="/" onClick={() => setMobileMenuOpen(false)}>
               Home
             </Link>

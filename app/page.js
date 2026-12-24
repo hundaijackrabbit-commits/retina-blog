@@ -45,6 +45,7 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="latest"><div className="section-heading"><div><div className="eyebrow">RETINA LEARNING CENTRE</div><h2>Build your imaging knowledge.</h2></div><p>Original diagrams, guided lessons and interactive interpretation exercises.</p></div><div className="section-action"><Link href="/learn">Explore the Learning Centre →</Link></div></section>
       {/* Lead Story */}
       <section className="lead-section">
         <div className="section-kicker"><span>01</span> LEAD STORY</div>
