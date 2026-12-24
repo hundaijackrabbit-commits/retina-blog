@@ -25,7 +25,7 @@ export default function SignalCheck() {
     <section ref={box} id="octa-signal" aria-labelledby="signal-title"
       style={{ borderBlock: '1px solid var(--line)', paddingBlock: 24, marginBlock: 32, scrollMarginTop: 100 }}>
       <div className="eyebrow">Image interpretation · 01</div>
-      <h2 id="signal-title">What can a dark patch on OCTA tell us?</h2>
+      <h2 id="signal-title">How would you report this dark patch on OCTA?</h2>
       <figure style={{ margin: '16px 0' }}>
         <svg viewBox="0 0 480 160" width="100%" role="img" aria-label="Schematic of a branching signal map with a dark area inside the dashed circle on the right.">
           <rect width="480" height="160" fill="#11181c"/>
@@ -37,9 +37,9 @@ export default function SignalCheck() {
           <circle cx="348" cy="84" r="38" fill="#11181c"/>
           <circle cx="348" cy="84" r="46" fill="none" stroke="#ffab87" strokeDasharray="5 4" strokeWidth="2"/>
         </svg>
-        <figcaption>Teaching schematic · No patient data. The circle marks a region of reduced signal.</figcaption>
+        <figcaption>Teaching schematic · No patient data. Look inside the circle.</figcaption>
       </figure>
-      <p>Which statement does this map alone support?</p>
+      <p>You’re presenting this image on rounds. Which statement can you support from the map alone?</p>
       {['Blood flow has stopped in this region.', 'The OCTA signal is reduced here. The cause is uncertain.', 'A shadow caused the dark patch.'].map((label, index) => (
         <button key={label} type="button" aria-pressed={choice === index}
           style={{ display: 'block', textAlign: 'left', width: '100%', marginBottom: 8, padding: '14px 16px', font: '500 16px/1.5 var(--sans)', cursor: 'pointer', border: '1px solid #767676', background: choice === index ? '#11181c' : '#fff', color: choice === index ? '#fff' : '#11181c' }}
@@ -52,7 +52,7 @@ export default function SignalCheck() {
           }}>{label}</button>
       ))}
       <div role="status" aria-live="polite" aria-atomic="true">
-        {choice !== null && <p><strong>{['That conclusion goes beyond the image.', 'Correct. You described the signal.', 'Shadowing is one possibility.'][choice]}</strong> Reduced OCTA signal can reflect reduced perfusion, flow below the detection threshold or a blocked signal. Check the corresponding structural OCT scan, layer boundaries and image quality before assigning a cause.</p>}
+        {choice !== null && <p><strong>{['What if the flow is too slow to detect?', 'Exactly. You described what you can see and left the cause open.', 'What would you check to confirm shadowing?'][choice]}</strong> Reduced OCTA signal can reflect reduced perfusion, flow below the detection threshold or a blocked signal. Check the corresponding structural OCT scan, layer boundaries and image quality before assigning a cause.</p>}
       </div>
       {choice !== null && <div>
         <p>In a study of 406 trial images, 217 had severe artifacts affecting measurement reliability. That finding describes the study sample and cannot establish the cause of any one dark region.</p>
@@ -62,7 +62,7 @@ export default function SignalCheck() {
             followed.current = true;
             track('OCTA artifact guide clicked');
           }
-        }}>Explore how imaging artifacts change a scan →</a>
+        }}>Learn how to check for shadowing and motion artifacts →</a>
       </div>}
     </section>
   );
